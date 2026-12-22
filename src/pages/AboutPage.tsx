@@ -94,8 +94,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section className="relative flex min-h-[460px] items-center overflow-hidden bg-navy pt-28 pb-16 sm:min-h-[520px]">
         <div className="absolute inset-0">
           <img
-            src="./images/contact-banner-image.png"
+            src="./images/contact-banner-image.webp"
             alt="Luxury modern villa glowing in warm gold at twilight"
+            decoding="async"
             className="h-full w-full object-cover object-center"
           />
         </div>
@@ -140,8 +141,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 />
                 <div className="relative overflow-hidden rounded-2xl bg-navy shadow-luxury">
                   <img
-                    src="./images/profile-image.png"
+                    src="./images/profile-image.webp"
                     alt="Rajesh Kumar — Founder & Visionary of Royal Properties"
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[4/5] w-full object-cover object-top"
                   />
                 </div>

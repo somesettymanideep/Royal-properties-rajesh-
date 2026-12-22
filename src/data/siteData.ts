@@ -82,7 +82,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineEnd: 'Living.',
     description:
       'Explore premium residential and commercial properties in the most promising locations. We help you find the right property with confidence, transparency, and trust.',
-    image: './images/slide-one-banner.png',
+    image: './images/slide-one-banner.webp',
     imageAlt: 'Royal Properties hero banner one',
     primaryCta: 'Explore Properties',
     secondaryCta: 'Contact Us',
@@ -95,7 +95,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineEnd: 'Living.',
     description:
       'Explore premium residential and commercial properties in the most promising locations. We help you find the right property with confidence, transparency, and trust.',
-    image: './images/slide-two-image.png',
+    image: './images/slide-two-image.webp',
     imageAlt: 'Royal Properties hero banner two',
     primaryCta: 'Explore Properties',
     secondaryCta: 'Contact Us',
@@ -108,7 +108,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineEnd: 'Living.',
     description:
       'Explore premium residential and commercial properties in the most promising locations. We help you find the right property with confidence, transparency, and trust.',
-    image: './images/slide-three.png',
+    image: './images/slide-three.webp',
     imageAlt: 'Royal Properties hero banner three',
     primaryCta: 'Explore Properties',
     secondaryCta: 'Contact Us',
@@ -151,7 +151,7 @@ export const PROPERTY_CATEGORIES: PropertyCategory[] = [
     title: 'Residential Properties',
     subtitle: 'Luxury villas, apartments, and independent houses designed for refined living.',
     ctaLabel: 'Explore Residential',
-    image: './images/resendital-properties.png',
+    image: './images/resendital-properties.webp',
     imageAlt: 'Luxury modern residential villa illuminated at dusk',
     highlights: ['Gated Villas', 'Sky Apartments', 'Independent Homes'],
   },
@@ -160,7 +160,7 @@ export const PROPERTY_CATEGORIES: PropertyCategory[] = [
     title: 'Commercial Properties',
     subtitle: 'Office spaces, commercial buildings, and high-visibility retail properties.',
     ctaLabel: 'Explore Commercial',
-    image: './images/commerical-properties.png',
+    image: './images/commerical-properties.webp',
     imageAlt: 'Contemporary glass commercial office tower at golden hour',
     highlights: ['Grade-A Offices', 'Retail Plazas', 'Business Suites'],
   },
@@ -169,7 +169,7 @@ export const PROPERTY_CATEGORIES: PropertyCategory[] = [
     title: 'Open Plots',
     subtitle: 'Residential plots, investment land, and premium master-planned layouts.',
     ctaLabel: 'Explore Plots',
-    image: './images/open-plots.png',
+    image: './images/open-plots.webp',
     imageAlt: 'Aerial view of a landscaped master-planned residential open plot layout',
     highlights: ['CRDA & HMDA Layouts', 'Corner Plots', 'Investment Land'],
   },
@@ -184,7 +184,7 @@ export const MARKETS: MarketItem[] = [
     description:
       'High-potential residential and commercial property opportunities across Andhra Pradesh’s rapidly growing capital region.',
     highlights: ['Riverside & Highway Corridors', 'Villa Enclaves & Layouts'],
-    image: './images/vijayawada-prakasam-barrage.png',
+    image: './images/vijayawada-prakasam-barrage.webp',
     imageAlt: 'Scenic view of Prakasam Barrage in Vijayawada over the Krishna River',
   },
   {
@@ -195,7 +195,7 @@ export const MARKETS: MarketItem[] = [
     description:
       'Modern residential communities and premier commercial developments in one of India’s most dynamic real estate destinations.',
     highlights: ['High-Growth Urban Corridors', 'Commercial & Luxury Living'],
-    image: './images/hyderabad.png',
+    image: './images/hyderabad.webp',
     imageAlt: 'Iconic photograph of Hyderabad city skyline and landmarks',
   },
 ];
@@ -209,7 +209,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     rating: 5,
     quote:
       'A truly professional team. They helped us find our dream home with complete ease, honest advice, and crystal-clear documentation from day one.',
-    image: './images/client-ramesh.jpg',
+    image: './images/client-ramesh.webp',
   },
   {
     id: 'priya',
@@ -219,7 +219,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     rating: 5,
     quote:
       'Excellent service and a completely transparent process. Their market insights in Hyderabad helped me make a confident long-term investment. Highly recommend!',
-    image: './images/client-priya.jpg',
+    image: './images/client-priya.webp',
   },
   {
     id: 'suresh',
@@ -229,7 +229,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     rating: 5,
     quote:
       'Great experience! Best real estate partner in Vijayawada. They understood our commercial requirements immediately and delivered an ideal location.',
-    image: './images/client-suresh.jpg',
+    image: './images/client-suresh.webp',
   },
   {
     id: 'ananya',
@@ -239,7 +239,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     rating: 5,
     quote:
       'From our very first consultation to handover, every detail felt thoughtful and trustworthy. The team made purchasing our family villa effortless.',
-    image: './images/client-priya.jpg',
+    image: './images/client-priya.webp',
   },
 ];
 
@@ -322,7 +322,7 @@ export const PROPERTY_LISTINGS: PropertyListing[] = [
     developer: 'Sree Fortune Infra and Developers',
     description:
       'Ultra luxury triplex villas & villaments in a 4.5-acre gated community at KLU Road, Tadepalli, Guntur.',
-    image: './images/main-image.png',
+    image: './images/main-image.webp',
     imageAlt: 'Sree Fortune Green Fields main project view',
     location: 'Vijayawada–Guntur',
     fullAddress: 'KLU Road, Tadepalli, Guntur – 522 501',
@@ -347,19 +347,19 @@ export const PROPERTY_LISTINGS: PropertyListing[] = [
     ],
     gallery: [
       {
-        src: './images/main-image.png',
+        src: './images/main-image.webp',
         caption: 'Sree Fortune Green Fields — Main View',
       },
       {
-        src: './images/Masterplan.png',
+        src: './images/Masterplan.webp',
         caption: 'Sree Fortune Green Fields — Master Plan',
       },
       {
-        src: './images/east-facing-villa.png',
+        src: './images/east-facing-villa.webp',
         caption: 'East Facing Triplex Villa',
       },
       {
-        src: './images/west-facing-villa.png',
+        src: './images/west-facing-villa.webp',
         caption: 'West Facing Triplex Villa',
       },
     ],

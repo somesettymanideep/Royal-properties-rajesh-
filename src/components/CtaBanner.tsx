@@ -18,7 +18,7 @@ export function CtaBanner({
   description,
   buttonLabel,
   onAction,
-  image = './images/call-to-action.png',
+  image = './images/call-to-action.webp',
   imageClassName = 'h-full w-full object-cover object-center',
 }: CtaBannerProps) {
   return (
@@ -28,6 +28,8 @@ export function CtaBanner({
         <img
           src={image}
           alt="Luxury city skyline illuminated at twilight"
+          loading="lazy"
+          decoding="async"
           className={imageClassName}
         />
       </div>

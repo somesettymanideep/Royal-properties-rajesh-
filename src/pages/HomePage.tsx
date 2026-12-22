@@ -140,6 +140,9 @@ export function HomePage({ onNavigate, onSelectEnquiry }: HomePageProps) {
               src={slide.image}
               alt={slide.imageAlt}
               aria-hidden={activeSlide !== index}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={index === 0 ? 'high' : 'low'}
               className={`${
                 index === 0 ? 'relative block' : 'absolute inset-0'
               } h-auto w-full transition-opacity duration-[1200ms] ease-in-out ${
@@ -217,8 +220,10 @@ export function HomePage({ onNavigate, onSelectEnquiry }: HomePageProps) {
 
                 <div className="relative overflow-hidden rounded-2xl shadow-luxury">
                   <img
-                    src="./images/about-us-image.png"
+                    src="./images/about-us-image.webp"
                     alt="Royal Properties — Your Trusted Partner in Real Estate"
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105 lg:aspect-[5/4]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent" />
