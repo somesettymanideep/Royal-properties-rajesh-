@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { LuxuryWebGLCanvas } from './LuxuryWebGLCanvas';
 
 interface CtaBannerProps {
   eyebrow?: string;
@@ -8,6 +9,7 @@ interface CtaBannerProps {
   buttonLabel: string;
   onAction: () => void;
   image?: string;
+  imageClassName?: string;
 }
 
 export function CtaBanner({
@@ -16,32 +18,30 @@ export function CtaBanner({
   description,
   buttonLabel,
   onAction,
-  image = '/images/market-vijayawada.jpg',
+  image = '/images/call-to-action.png',
+  imageClassName = 'h-full w-full object-cover object-center',
 }: CtaBannerProps) {
   return (
     <section className="relative overflow-hidden bg-navy">
-      {/* Background image with fallback gradient */}
+      {/* Background image (no overlay) */}
       <div className="absolute inset-0">
         <img
           src={image}
           alt="Luxury city skyline illuminated at twilight"
-          className="h-full w-full object-cover object-center opacity-55"
+          className={imageClassName}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/88 to-navy/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/40" />
       </div>
 
-      {/* Decorative gold architectural lines */}
-      <div
-        className="pointer-events-none absolute right-8 top-8 hidden h-28 w-28 border-r border-t border-gold/45 md:block"
-        aria-hidden="true"
-      />
+      {/* Subtle Three.js / WebGL architectural ambient layer */}
+      <LuxuryWebGLCanvas density="banner" className="z-[1]" />
+
+      {/* Decorative bottom-left gold corner line */}
       <div
         className="pointer-events-none absolute bottom-8 left-8 hidden h-20 w-20 border-b border-l border-gold/30 lg:block"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
         <Reveal className="max-w-2xl">
           {eyebrow && (
             <div className="mb-4 flex items-center gap-3">
@@ -61,7 +61,7 @@ export function CtaBanner({
             <button
               type="button"
               onClick={onAction}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ivory shadow-gold transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-navy shadow-gold transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
             >
               <span>{buttonLabel}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

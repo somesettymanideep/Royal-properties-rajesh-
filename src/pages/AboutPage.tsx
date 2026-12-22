@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Award,
   CheckCircle2,
   Eye,
@@ -15,6 +14,12 @@ import { Reveal } from '../components/Reveal';
 interface AboutPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
 }
+
+const FOUNDER_SHORTS = [
+  { id: 'xAc2T4v4SiU', title: 'Royal Properties Reel 1' },
+  { id: 'D0Y2ImoYQTU', title: 'Royal Properties Reel 2' },
+  { id: 'iQVlV1AUEv0', title: 'Royal Properties Reel 3' },
+];
 
 function LaurelIcon({ icon }: { icon: (typeof AWARDS)[number]['icon'] }) {
   const CenterIcon = () => {
@@ -93,8 +98,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             alt="Luxury modern villa glowing in warm gold at twilight"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/86 to-navy/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/45" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
@@ -112,21 +115,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               with <span className="italic font-medium text-gold-soft">Trust &amp; Excellence</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory/82 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white sm:text-lg">
               We are committed to delivering premium real estate solutions with integrity,
               transparency and a customer-first approach.
             </p>
-
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => onNavigate('properties')}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ivory shadow-gold transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
-              >
-                <span>Explore Our Properties</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
-            </div>
           </div>
         </div>
       </section>
@@ -148,7 +140,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 />
                 <div className="relative overflow-hidden rounded-2xl bg-navy shadow-luxury">
                   <img
-                    src="/images/client-suresh.jpg"
+                    src="/images/profile-image.png"
                     alt="Rajesh Kumar — Founder & Visionary of Royal Properties"
                     className="aspect-[4/5] w-full object-cover object-top"
                   />
@@ -173,7 +165,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </p>
 
               <p className="mt-5 text-sm leading-relaxed text-navy/75 sm:text-[0.95rem]">
-                With over 20 years of experience in real estate, Rajesh Kumar has been a driving
+                With over 22 years of experience in real estate, Rajesh Kumar has been a driving
                 force in creating value through property investments. His deep market knowledge,
                 commitment to quality, and customer-centric approach have earned the trust of
                 thousands of clients across the region.
@@ -227,6 +219,42 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </div>
             </Reveal>
           </div>
+
+          {/* FEATURED REELS / YOUTUBE SHORTS */}
+          <Reveal delayMs={100} className="mt-16">
+            <div className="mb-8 text-center">
+              <div className="flex items-center justify-center gap-3">
+                <span className="gold-eyebrow-rule-left" aria-hidden="true" />
+                <span className="text-xs font-semibold tracking-[0.24em] text-gold uppercase">
+                  Featured Reels
+                </span>
+                <span className="gold-eyebrow-rule" aria-hidden="true" />
+              </div>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-navy sm:text-4xl">
+                Watch Our Latest Highlights
+              </h2>
+            </div>
+
+            <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
+              {FOUNDER_SHORTS.map((short) => (
+                <div
+                  key={short.id}
+                  className="overflow-hidden rounded-2xl border border-gold/35 bg-navy shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-luxury"
+                >
+                  <div className="aspect-[9/16] w-full">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${short.id}?rel=0&modestbranding=1`}
+                      title={short.title}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      className="h-full w-full border-0"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
 
           {/* OUR VISION & OUR MISSION */}
           <Reveal delayMs={100} className="mt-14">

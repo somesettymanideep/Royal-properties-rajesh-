@@ -11,12 +11,12 @@ interface FooterProps {
 
 export function Footer({ onNavigate, onSelectPropertyFilter }: FooterProps) {
   return (
-    <footer className="bg-navy text-ivory border-t border-gold/25">
+    <footer className="bg-[#00234B] text-ivory border-t-2 border-solid border-[#C5984E]">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-4 lg:pr-8">
-            <Logo className="h-20" />
+            <Logo className="h-20" variant="white" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/75">
               {BRAND.tagline} Trusted residential, commercial, and open plot advisory across Andhra
               Pradesh &amp; Telangana.
@@ -183,7 +183,7 @@ export function Footer({ onNavigate, onSelectPropertyFilter }: FooterProps) {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="border-t border-gold/25 bg-navy-deep">
+      <div className="border-t border-gold/25 bg-[#00234B]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-ivory/65 sm:flex-row sm:px-8">
           <p>© {new Date().getFullYear()} {BRAND.name}. All Rights Reserved.</p>
           <div className="flex items-center gap-4">

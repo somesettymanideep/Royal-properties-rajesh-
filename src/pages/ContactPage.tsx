@@ -16,7 +16,6 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { BRAND, BUDGET_OPTIONS, type PageRoute } from '../data/siteData';
-import { CtaBanner } from '../components/CtaBanner';
 import { Reveal } from '../components/Reveal';
 
 interface ContactPageProps {
@@ -124,17 +123,15 @@ export function ContactPage({
   };
 
   return (
-    <div className="bg-ivory">
+    <div className="bg-ivory contact-page-gold">
       {/* SECTION 1: CONTACT HERO BANNER */}
       <section className="relative flex min-h-[430px] items-center overflow-hidden bg-navy pt-28 pb-16 sm:min-h-[470px]">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-villa-1.jpg"
-            alt="Luxury modern villa illuminated at dusk"
+            src="/images/contact-banner-image.png"
+            alt="Luxury modern villa overlooking a calm river and skyline at twilight"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/50" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
@@ -151,7 +148,7 @@ export function ContactPage({
               Property.
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/82 sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white sm:text-lg">
               Our team is ready to help you explore the right property opportunities.
             </p>
 
@@ -181,7 +178,7 @@ export function ContactPage({
           <div className="grid grid-cols-1 divide-y divide-gold/25 overflow-hidden rounded-2xl border border-gold/25 bg-ivory-card shadow-card sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
             {/* Call Us */}
             <div className="flex items-start gap-4 p-6">
-              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold border border-gold/35">
+              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#C5984E] text-[#FAF4E7] border border-[#C5984E]">
                 <Phone className="h-5 w-5" strokeWidth={1.75} />
               </div>
               <div>
@@ -201,7 +198,7 @@ export function ContactPage({
 
             {/* Email Us */}
             <div className="flex items-start gap-4 p-6 sm:border-l sm:border-gold/25">
-              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold border border-gold/35">
+              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#C5984E] text-[#FAF4E7] border border-[#C5984E]">
                 <Mail className="h-5 w-5" strokeWidth={1.75} />
               </div>
               <div>
@@ -218,7 +215,7 @@ export function ContactPage({
 
             {/* Visit Us */}
             <div className="flex items-start gap-4 p-6 sm:border-t sm:border-gold/25 lg:border-t-0 lg:border-l">
-              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold border border-gold/35">
+              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#C5984E] text-[#FAF4E7] border border-[#C5984E]">
                 <MapPin className="h-5 w-5" strokeWidth={1.75} />
               </div>
               <div>
@@ -233,7 +230,7 @@ export function ContactPage({
 
             {/* Our Markets */}
             <div className="flex items-start gap-4 p-6 sm:border-t sm:border-l sm:border-gold/25 lg:border-t-0">
-              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold border border-gold/35">
+              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#C5984E] text-[#FAF4E7] border border-[#C5984E]">
                 <Building2 className="h-5 w-5" strokeWidth={1.75} />
               </div>
               <div>
@@ -250,11 +247,11 @@ export function ContactPage({
       </section>
 
       {/* SECTION 3: CONTACT FORM (TWO-COLUMN) */}
-      <section id="contact-form" className="ivory-editorial-bg py-20 sm:py-24">
+      <section id="contact-form" className="bg-[#FAF4E7] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
             {/* Left Column: Dark Navy Visual Advisory Card */}
-            <Reveal className="lg:col-span-5">
+            <Reveal variant="left" className="lg:col-span-5">
               <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-gold/30 bg-navy p-8 text-ivory shadow-luxury sm:p-10">
                 <img
                   src="/images/contact-building.jpg"
@@ -311,7 +308,7 @@ export function ContactPage({
             </Reveal>
 
             {/* Right Column: Premium Contact Form */}
-            <Reveal delayMs={100} className="lg:col-span-7">
+            <Reveal variant="right" delayMs={100} className="lg:col-span-7">
               <div className="h-full rounded-2xl border border-gold/30 bg-ivory-card p-7 shadow-card sm:p-10">
                 <div className="flex items-center gap-3">
                   <h2 className="font-serif text-3xl font-semibold text-navy sm:text-[2.2rem]">
@@ -338,7 +335,7 @@ export function ContactPage({
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-ivory shadow-gold transition-colors hover:bg-gold-light"
+                        className="rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-navy shadow-gold transition-colors hover:bg-gold-light"
                       >
                         Send Another Enquiry
                       </button>
@@ -529,7 +526,7 @@ export function ContactPage({
 
                     <button
                       type="submit"
-                      className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ivory shadow-gold transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                      className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-[#C5984E] px-7 py-3.5 text-sm font-semibold text-navy shadow-gold transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                     >
                       <Send className="h-4 w-4" />
                       <span>Submit Enquiry</span>
@@ -544,7 +541,7 @@ export function ContactPage({
       </section>
 
       {/* SECTION 4: OUR OFFICE LOCATION */}
-      <section id="office-map" className="border-t border-gold/20 bg-ivory-deep/40 py-20">
+      <section id="office-map" className="border-t border-gold/20 bg-[#FAF4E7] py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="text-center">
             <div className="mb-3 flex items-center justify-center gap-3">
@@ -641,17 +638,6 @@ export function ContactPage({
           </Reveal>
         </div>
       </section>
-
-      {/* SECTION 5: FINAL CTA */}
-      <CtaBanner
-        headline="Your Property Journey Starts Here"
-        description="Connect with our real estate experts and take the next step towards your property goals."
-        buttonLabel="Get in Touch"
-        onAction={() => {
-          const el = document.getElementById('contact-form');
-          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-      />
     </div>
   );
 }

@@ -5,20 +5,20 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#192430',
-          deep: '#131c26',
-          soft: '#223142',
+          DEFAULT: '#00234B',
+          deep: '#001a38',
+          soft: '#0a3366',
         },
         gold: {
-          DEFAULT: '#977438',
-          light: '#b48f4d',
-          soft: '#c9aa6e',
-          dark: '#7c5d2a',
+          DEFAULT: 'rgb(var(--color-gold-rgb) / <alpha-value>)',
+          light: '#d4ab66',
+          soft: 'rgb(var(--color-gold-soft-rgb) / <alpha-value>)',
+          dark: '#a37b38',
         },
         ivory: {
-          DEFAULT: '#FBF9ED',
-          deep: '#f2edd7',
-          card: '#fdfcf5',
+          DEFAULT: '#FAF4E7',
+          deep: '#efe7d4',
+          card: '#fcf9f0',
         },
       },
       fontFamily: {
@@ -27,9 +27,9 @@ export default {
         signature: ['"Great Vibes"', 'cursive'],
       },
       boxShadow: {
-        luxury: '0 24px 60px -20px rgba(25, 36, 48, 0.22)',
-        card: '0 14px 36px -14px rgba(25, 36, 48, 0.12)',
-        gold: '0 10px 28px -8px rgba(151, 116, 56, 0.45)',
+        luxury: '0 24px 60px -20px rgba(0, 35, 75, 0.28)',
+        card: '0 14px 36px -14px rgba(0, 35, 75, 0.14)',
+        gold: '0 10px 28px -8px rgba(197, 152, 78, 0.45)',
       },
     },
   },

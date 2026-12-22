@@ -1,15 +1,28 @@
 interface LogoProps {
   className?: string;
   showText?: boolean;
+  variant?: 'default' | 'white';
 }
 
-export function Logo({ className = 'h-12' }: LogoProps) {
+export function Logo({ className = 'h-12', variant = 'default' }: LogoProps) {
+  if (variant === 'white') {
+    return (
+      <span className="inline-flex items-center justify-center">
+        <img
+          src="/images/Royal-Properties-Transparent-Logo.png"
+          alt="Royal Properties Rajesh — Your Address. Your Legacy."
+          className={`${className} w-auto object-contain brightness-0 invert`}
+        />
+      </span>
+    );
+  }
+
   return (
-    <span className="inline-flex items-center justify-center rounded-[6px] bg-white px-2 py-1 shadow-sm">
+    <span className="inline-flex items-center justify-center">
       <img
-        src="/images/royal-properties-logo.png"
+        src="/images/Royal-Properties-Transparent-Logo.png"
         alt="Royal Properties Rajesh — Your Address. Your Legacy."
-        className={`${className} w-auto object-contain rounded-[6px]`}
+        className={`${className} w-auto object-contain`}
       />
     </span>
   );
