@@ -128,7 +128,7 @@ export function ContactPage({
       <section className="relative flex min-h-[430px] items-center overflow-hidden bg-navy pt-28 pb-16 sm:min-h-[470px]">
         <div className="absolute inset-0">
           <img
-            src="/images/contact-banner-image.png"
+            src="./images/contact-banner-image.png"
             alt="Luxury modern villa overlooking a calm river and skyline at twilight"
             className="h-full w-full object-cover object-center"
           />
@@ -254,7 +254,7 @@ export function ContactPage({
             <Reveal variant="left" className="lg:col-span-5">
               <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-gold/30 bg-navy p-8 text-ivory shadow-luxury sm:p-10">
                 <img
-                  src="/images/contact-building.jpg"
+                  src="./images/contact-building.jpg"
                   alt="Modern luxury residential architecture illuminated at dusk"
                   className="absolute inset-0 h-full w-full object-cover opacity-45"
                 />

@@ -217,7 +217,7 @@ export function HomePage({ onNavigate, onSelectEnquiry }: HomePageProps) {
 
                 <div className="relative overflow-hidden rounded-2xl shadow-luxury">
                   <img
-                    src="/images/about-us-image.png"
+                    src="./images/about-us-image.png"
                     alt="Royal Properties — Your Trusted Partner in Real Estate"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105 lg:aspect-[5/4]"
                   />

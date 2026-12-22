@@ -76,7 +76,7 @@ export function PropertiesPage({
       <section className="relative flex min-h-[460px] items-center overflow-hidden bg-navy pt-28 pb-16 sm:min-h-[520px]">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-villa-1.jpg"
+            src="./images/contact-banner-image.png"
             alt="Luxury modern villa glowing in warm gold at twilight"
             className="h-full w-full object-cover object-center"
           />

@@ -9,7 +9,7 @@ export function Logo({ className = 'h-12', variant = 'default' }: LogoProps) {
     return (
       <span className="inline-flex items-center justify-center">
         <img
-          src="/images/Royal-Properties-Transparent-Logo.png"
+          src="./images/Royal-Properties-Transparent-Logo.png"
           alt="Royal Properties Rajesh — Your Address. Your Legacy."
           className={`${className} w-auto object-contain brightness-0 invert`}
         />
@@ -20,7 +20,7 @@ export function Logo({ className = 'h-12', variant = 'default' }: LogoProps) {
   return (
     <span className="inline-flex items-center justify-center">
       <img
-        src="/images/Royal-Properties-Transparent-Logo.png"
+        src="./images/Royal-Properties-Transparent-Logo.png"
         alt="Royal Properties Rajesh — Your Address. Your Legacy."
         className={`${className} w-auto object-contain`}
       />
