@@ -129,7 +129,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Left: Founder Portrait with Gold Offset Frame */}
-            <Reveal className="flex items-center justify-center lg:col-span-4">
+            <Reveal variant="left" className="flex items-center justify-center lg:col-span-4">
               <div className="relative w-full max-w-sm">
                 <div
                   className="pointer-events-none absolute -inset-2 rounded-2xl border border-gold/55 -rotate-1"
@@ -152,7 +152,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </Reveal>
 
             {/* Middle: Founder Bio */}
-            <Reveal delayMs={90} className="flex flex-col justify-center lg:col-span-4 lg:px-2">
+            <Reveal variant="up" delayMs={100} className="flex flex-col justify-center lg:col-span-4 lg:px-2">
               <div className="mb-2 flex items-center gap-3">
                 <span className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
                   Founder &amp; Visionary
@@ -186,7 +186,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </Reveal>
 
             {/* Right: Achievements Card */}
-            <Reveal delayMs={160} className="lg:col-span-4">
+            <Reveal variant="right" delayMs={180} className="lg:col-span-4">
               <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold/30 bg-ivory-deep/65 p-7 shadow-card sm:p-8">
                 <div className="flex items-center gap-3 border-b border-gold/30 pb-4">
                   <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold">
@@ -239,22 +239,25 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </div>
 
             <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
-              {FOUNDER_SHORTS.map((short) => (
-                <div
+              {FOUNDER_SHORTS.map((short, idx) => (
+                <Reveal
                   key={short.id}
-                  className="overflow-hidden rounded-2xl border border-gold/35 bg-navy shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-luxury"
+                  variant={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+                  delayMs={idx * 110}
                 >
-                  <div className="aspect-[9/16] w-full">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${short.id}?rel=0&modestbranding=1`}
-                      title={short.title}
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      className="h-full w-full border-0"
-                    />
+                  <div className="overflow-hidden rounded-2xl border border-gold/35 bg-navy shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-luxury">
+                    <div className="aspect-[9/16] w-full">
+                      <iframe
+                        src={`https://www.youtube.com/embed/${short.id}?rel=0&modestbranding=1`}
+                        title={short.title}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </Reveal>

@@ -492,7 +492,11 @@ export function PropertyDetailPage({
             {property.amenities && property.amenities.length > 0 && (
               <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-2">
                 {property.amenities.map((group, idx) => (
-                  <Reveal key={group.title} delayMs={idx * 70}>
+                  <Reveal
+                    key={group.title}
+                    variant={idx % 2 === 0 ? 'left' : 'right'}
+                    delayMs={idx * 100}
+                  >
                     <div className="h-full rounded-2xl border border-gold/30 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8">
                       <h3 className="font-serif text-2xl font-semibold text-ivory sm:text-3xl">
                         {group.title}
@@ -537,16 +541,19 @@ export function PropertyDetailPage({
             </Reveal>
 
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-              {property.specifications.map((spec) => (
-                <div
+              {property.specifications.map((spec, idx) => (
+                <Reveal
                   key={spec.label}
-                  className="rounded-2xl border border-gold/30 bg-white/[0.04] p-5 backdrop-blur-sm transition-colors hover:border-gold/60"
+                  variant={idx % 2 === 0 ? 'left' : 'right'}
+                  delayMs={(idx % 2) * 100}
                 >
-                  <h3 className="text-xs font-bold tracking-[0.18em] text-gold-soft uppercase">
-                    {spec.label}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ivory/85">{spec.value}</p>
-                </div>
+                  <div className="h-full rounded-2xl border border-gold/30 bg-white/[0.04] p-5 backdrop-blur-sm transition-colors hover:border-gold/60">
+                    <h3 className="text-xs font-bold tracking-[0.18em] text-gold-soft uppercase">
+                      {spec.label}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ivory/85">{spec.value}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -571,33 +578,36 @@ export function PropertyDetailPage({
             </Reveal>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {property.proximity.map((group) => (
-                <div
+              {property.proximity.map((group, idx) => (
+                <Reveal
                   key={group.category}
-                  className="rounded-2xl border border-gold/30 bg-white/[0.04] p-6 backdrop-blur-sm transition-colors hover:border-gold/60"
+                  variant={idx % 2 === 0 ? 'left' : 'right'}
+                  delayMs={(idx % 2) * 110}
                 >
-                  <div className="flex items-center gap-3 border-b border-gold/20 pb-3.5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/20">
-                      {renderProximityIcon(group.category)}
+                  <div className="h-full rounded-2xl border border-gold/30 bg-white/[0.04] p-6 backdrop-blur-sm transition-colors hover:border-gold/60">
+                    <div className="flex items-center gap-3 border-b border-gold/20 pb-3.5">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/20">
+                        {renderProximityIcon(group.category)}
+                      </div>
+                      <h3 className="font-serif text-2xl font-semibold text-ivory">
+                        {group.category}
+                      </h3>
                     </div>
-                    <h3 className="font-serif text-2xl font-semibold text-ivory">
-                      {group.category}
-                    </h3>
+                    <ul className="mt-4 divide-y divide-gold/15">
+                      {group.items.map((item) => (
+                        <li
+                          key={`${group.category}-${item.place}`}
+                          className="flex items-center justify-between gap-4 py-2.5 text-sm"
+                        >
+                          <span className="text-ivory/85">{item.place}</span>
+                          <span className="shrink-0 rounded-full bg-gold/20 px-3 py-0.5 text-xs font-semibold text-gold-soft tabular-nums">
+                            {item.time}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="mt-4 divide-y divide-gold/15">
-                    {group.items.map((item) => (
-                      <li
-                        key={`${group.category}-${item.place}`}
-                        className="flex items-center justify-between gap-4 py-2.5 text-sm"
-                      >
-                        <span className="text-ivory/85">{item.place}</span>
-                        <span className="shrink-0 rounded-full bg-gold/20 px-3 py-0.5 text-xs font-semibold text-gold-soft tabular-nums">
-                          {item.time}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>

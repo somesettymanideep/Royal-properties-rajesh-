@@ -287,7 +287,11 @@ export function HomePage({ onNavigate, onSelectEnquiry }: HomePageProps) {
           {/* Four Company Strengths */}
           <div className="mt-20 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STRENGTHS.map((item, idx) => (
-              <Reveal key={item.title} delayMs={idx * 80}>
+              <Reveal
+                key={item.title}
+                variant={idx % 2 === 0 ? 'left' : 'right'}
+                delayMs={idx * 90}
+              >
                 <div className="group h-full rounded-2xl border border-gold/25 bg-ivory-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 bg-ivory transition-colors duration-300 group-hover:bg-navy">
                     <span className="transition-colors duration-300 group-hover:[&_svg]:text-gold-soft">
@@ -325,7 +329,12 @@ export function HomePage({ onNavigate, onSelectEnquiry }: HomePageProps) {
 
           <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
             {PROPERTY_CATEGORIES.map((category, idx) => (
-              <Reveal key={category.id} delayMs={idx * 90} className="h-full">
+              <Reveal
+                key={category.id}
+                variant={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+                delayMs={idx * 100}
+                className="h-full"
+              >
                 <button
                   type="button"
                   onClick={() => onSelectEnquiry(category.id)}
@@ -527,7 +536,12 @@ export function HomePage({ onNavigate, onSelectEnquiry }: HomePageProps) {
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {visibleTestimonials.map((item, idx) => (
-              <Reveal key={`${item.id}-${testimonialIndex}`} delayMs={idx * 80} className="h-full">
+              <Reveal
+                key={`${item.id}-${testimonialIndex}`}
+                variant={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+                delayMs={idx * 100}
+                className="h-full"
+              >
                 <article className="flex h-full flex-col justify-between rounded-2xl border border-gold/25 bg-ivory-card p-7 shadow-card transition-all duration-300 hover:border-gold/60">
                   <div>
                     <div className="flex items-center justify-between">

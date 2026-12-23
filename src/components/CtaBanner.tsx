@@ -44,7 +44,7 @@ export function CtaBanner({
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
-        <Reveal className="max-w-2xl">
+        <Reveal variant="left" className="max-w-2xl">
           {eyebrow && (
             <div className="mb-4 flex items-center gap-3">
               <span className="gold-eyebrow-rule" aria-hidden="true" />

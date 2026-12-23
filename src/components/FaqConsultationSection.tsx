@@ -61,7 +61,7 @@ export function FaqConsultationSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-start">
           {/* LEFT: FAQs Accordion */}
-          <Reveal className="lg:col-span-6">
+          <Reveal variant="left" className="lg:col-span-6">
             <div className="mb-3 flex items-center gap-3">
               <span className="gold-eyebrow-rule" aria-hidden="true" />
               <span className="text-xs font-semibold tracking-[0.24em] text-gold uppercase">
@@ -79,50 +79,51 @@ export function FaqConsultationSection() {
               {HOME_FAQS.map((faq, idx) => {
                 const isOpen = openIndex === idx;
                 return (
-                  <div
-                    key={faq.question}
-                    className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
-                      isOpen
-                        ? 'border-gold/60 bg-ivory-card shadow-card'
-                        : 'border-gold/25 bg-ivory-card/80 hover:border-gold/45'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
-                    >
-                      <span className="font-serif text-lg font-semibold leading-snug text-navy sm:text-[1.18rem]">
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                          isOpen ? 'bg-gold text-navy rotate-180' : 'bg-gold/15 text-gold'
-                        }`}
-                      >
-                        <ChevronDown className="h-4 w-4" />
-                      </span>
-                    </button>
+                  <Reveal key={faq.question} variant="left" delayMs={idx * 70}>
                     <div
-                      className={`grid transition-all duration-300 ease-in-out ${
-                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
+                        isOpen
+                          ? 'border-gold/60 bg-ivory-card shadow-card'
+                          : 'border-gold/25 bg-ivory-card/80 hover:border-gold/45'
                       }`}
                     >
-                      <div className="overflow-hidden">
-                        <p className="border-t border-gold/15 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-navy/80 sm:px-6">
-                          {faq.answer}
-                        </p>
+                      <button
+                        type="button"
+                        onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
+                      >
+                        <span className="font-serif text-lg font-semibold leading-snug text-navy sm:text-[1.18rem]">
+                          {faq.question}
+                        </span>
+                        <span
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                            isOpen ? 'bg-gold text-navy rotate-180' : 'bg-gold/15 text-gold'
+                          }`}
+                        >
+                          <ChevronDown className="h-4 w-4" />
+                        </span>
+                      </button>
+                      <div
+                        className={`grid transition-all duration-300 ease-in-out ${
+                          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="border-t border-gold/15 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-navy/80 sm:px-6">
+                            {faq.answer}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </Reveal>
                 );
               })}
             </div>
           </Reveal>
 
           {/* RIGHT: Consultation Form */}
-          <Reveal delayMs={100} className="lg:col-span-6">
+          <Reveal variant="right" delayMs={120} className="lg:col-span-6">
             <div className="rounded-3xl border border-gold/35 bg-[#00234B] p-7 text-ivory shadow-luxury sm:p-9">
               <div className="mb-3 flex items-center gap-3">
                 <span className="gold-eyebrow-rule" aria-hidden="true" />
