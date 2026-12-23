@@ -184,6 +184,7 @@ export default function App() {
         {currentPage === 'contact' && (
           <ContactPage
             onNavigate={handleNavigate}
+            onViewProperty={handleViewProperty}
             defaultInterest={enquiryInterest}
             defaultLocation={enquiryLocation}
           />

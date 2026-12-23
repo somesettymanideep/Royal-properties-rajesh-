@@ -15,11 +15,12 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
-import { BRAND, BUDGET_OPTIONS, type PageRoute } from '../data/siteData';
+import { BRAND, BUDGET_OPTIONS, PROPERTY_LISTINGS, type PageRoute } from '../data/siteData';
 import { Reveal } from '../components/Reveal';
 
 interface ContactPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
+  onViewProperty: (propertyId: string) => void;
   defaultInterest?: string;
   defaultLocation?: string;
 }
@@ -45,6 +46,7 @@ interface FormErrors {
 
 export function ContactPage({
   onNavigate,
+  onViewProperty,
   defaultInterest = '',
   defaultLocation = '',
 }: ContactPageProps) {
@@ -245,6 +247,119 @@ export function ContactPage({
           </div>
         </Reveal>
       </section>
+
+      {/* ACTIVE PROPERTY LISTING */}
+      {PROPERTY_LISTINGS.length > 0 && (
+        <section aria-label="Our Active Property" className="bg-[#FAF4E7] pt-16 sm:pt-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <Reveal>
+              <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <div className="mb-2 flex items-center gap-3">
+                    <span className="gold-eyebrow-rule" aria-hidden="true" />
+                    <span className="text-xs font-semibold tracking-[0.24em] text-gold uppercase">
+                      Active Listing
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-3xl font-semibold text-navy sm:text-4xl">
+                    Our Featured Property
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('properties')}
+                  className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-navy transition-colors hover:text-gold sm:self-auto"
+                >
+                  <span>View All Properties</span>
+                  <ArrowRight className="h-4 w-4 text-gold" />
+                </button>
+              </div>
+
+              <div className="space-y-6">
+                {PROPERTY_LISTINGS.map((property) => (
+                  <article
+                    key={property.id}
+                    className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-gold/30 bg-ivory-card shadow-card transition-all duration-300 hover:border-gold/60 hover:shadow-luxury lg:grid-cols-12"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onViewProperty(property.id)}
+                      aria-label={`View details for ${property.title}`}
+                      className="relative block overflow-hidden text-left lg:col-span-5"
+                    >
+                      <img
+                        src={property.image}
+                        alt={property.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105 lg:h-full"
+                      />
+                      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3.5 py-1 text-xs font-semibold text-navy shadow-sm">
+                        <Home className="h-3.5 w-3.5" />
+                        <span>{property.categoryLabel}</span>
+                      </span>
+                    </button>
+
+                    <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-navy/65">
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3.5 w-3.5 text-gold" />
+                            <span>{property.fullAddress ?? property.location}</span>
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onViewProperty(property.id)}
+                          className="mt-2 block text-left"
+                        >
+                          <h3 className="font-serif text-2xl font-semibold text-navy transition-colors hover:text-gold sm:text-3xl">
+                            {property.title}
+                          </h3>
+                        </button>
+
+                        {property.tagline && (
+                          <p className="mt-1 font-serif text-lg italic text-gold">
+                            {property.tagline}
+                          </p>
+                        )}
+
+                        <p className="mt-3 text-sm leading-relaxed text-navy/80 sm:text-base">
+                          {property.description}
+                        </p>
+
+                        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                          {property.highlights.slice(0, 4).map((hl) => (
+                            <div
+                              key={hl}
+                              className="flex items-center gap-2 text-xs font-medium text-navy/85 sm:text-sm"
+                            >
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
+                              <span>{hl}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-gold/20 pt-5">
+                        <button
+                          type="button"
+                          onClick={() => onViewProperty(property.id)}
+                          className="group/btn inline-flex items-center gap-2 rounded-full bg-[#C5984E] px-6 py-2.5 text-sm font-semibold text-navy shadow-gold transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5"
+                        >
+                          <span>Explore Details</span>
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* SECTION 3: CONTACT FORM (TWO-COLUMN) */}
       <section id="contact-form" className="bg-[#FAF4E7] py-20 sm:py-24">
