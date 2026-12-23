@@ -4,6 +4,7 @@ import { PROPERTY_LISTINGS, type PageRoute } from './data/siteData';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingSocialBar } from './components/FloatingSocialBar';
+import { FloatingActions } from './components/FloatingActions';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { PropertiesPage, type FilterCategory } from './pages/PropertiesPage';
@@ -196,6 +197,7 @@ export default function App() {
       />
 
       <FloatingSocialBar />
+      <FloatingActions />
     </div>
   );
 }

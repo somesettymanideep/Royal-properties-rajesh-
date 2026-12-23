@@ -18,7 +18,7 @@ export function CtaBanner({
   description,
   buttonLabel,
   onAction,
-  image = './images/call-to-action.webp',
+  image = './images/cta-banner.webp',
   imageClassName = 'h-full w-full object-cover object-center',
 }: CtaBannerProps) {
   return (

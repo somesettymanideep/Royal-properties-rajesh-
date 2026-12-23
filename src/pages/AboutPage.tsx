@@ -229,12 +229,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <div className="flex items-center justify-center gap-3">
                 <span className="gold-eyebrow-rule-left" aria-hidden="true" />
                 <span className="text-xs font-semibold tracking-[0.24em] text-gold uppercase">
-                  Featured Reels
+                  Our Journey
                 </span>
                 <span className="gold-eyebrow-rule" aria-hidden="true" />
               </div>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-navy sm:text-4xl">
-                Watch Our Latest Highlights
+                The Story Behind Royal Properties Rajesh
               </h2>
             </div>
 
