@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import type { PageRoute } from '../data/siteData';
 
 interface SocialItem {
   name: string;
@@ -10,7 +11,7 @@ interface SocialItem {
 const SOCIAL_ITEMS: SocialItem[] = [
   {
     name: 'Facebook',
-    href: 'https://facebook.com',
+    href: 'https://www.facebook.com/people/Royal-Properties-Rajesh/61596865166584/',
     bgClass: 'bg-[#1877F2]',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
@@ -30,7 +31,7 @@ const SOCIAL_ITEMS: SocialItem[] = [
   },
   {
     name: 'Instagram',
-    href: 'https://instagram.com',
+    href: 'https://www.instagram.com/royal_properties_rajesh/',
     bgClass:
       'bg-[linear-gradient(45deg,#f09433_0%,#e6683c_25%,#dc2743_50%,#cc2366_75%,#bc1888_100%)]',
     icon: (
@@ -53,7 +54,7 @@ const SOCIAL_ITEMS: SocialItem[] = [
   },
   {
     name: 'YouTube',
-    href: 'https://youtube.com',
+    href: 'https://www.youtube.com/@Royalpropertiesrajesh/shorts',
     bgClass: 'bg-[#FF0000]',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
@@ -63,11 +64,42 @@ const SOCIAL_ITEMS: SocialItem[] = [
   },
 ];
 
-export function FloatingSocialBar() {
+interface FloatingSocialBarProps {
+  currentPage: PageRoute;
+}
+
+export function FloatingSocialBar({ currentPage }: FloatingSocialBarProps) {
+  const [visible, setVisible] = useState(currentPage !== 'home');
+
+  useEffect(() => {
+    if (currentPage !== 'home') {
+      setVisible(true);
+      return;
+    }
+
+    const updateVisibility = () => {
+      const hero = document.getElementById('hero');
+      const threshold = hero ? Math.max(hero.offsetHeight - 140, 220) : 350;
+      setVisible(window.scrollY > threshold);
+    };
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', updateVisibility, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateVisibility);
+      window.removeEventListener('resize', updateVisibility);
+    };
+  }, [currentPage]);
+
   return (
     <aside
       aria-label="Social Media Links"
-      className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-start gap-1.5 sm:flex"
+      className={`fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-start gap-1.5 transition-all duration-300 ease-out sm:flex ${
+        visible
+          ? 'translate-x-0 opacity-100 pointer-events-auto'
+          : '-translate-x-full opacity-0 pointer-events-none'
+      }`}
     >
       {SOCIAL_ITEMS.map((item) => (
         <a

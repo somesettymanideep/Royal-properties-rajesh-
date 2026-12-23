@@ -196,7 +196,7 @@ export default function App() {
         onSelectPropertyFilter={handleSelectPropertyFilter}
       />
 
-      <FloatingSocialBar />
+      <FloatingSocialBar currentPage={currentPage} />
       <FloatingActions />
     </div>
   );
