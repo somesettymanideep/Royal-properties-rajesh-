@@ -184,8 +184,19 @@ export function Footer({ onNavigate, onSelectPropertyFilter }: FooterProps) {
 
       {/* Bottom Legal Bar */}
       <div className="border-t border-gold/25 bg-[#00234B]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-ivory/65 sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-ivory/65 md:flex-row sm:px-8">
           <p>© {new Date().getFullYear()} {BRAND.name}. All Rights Reserved.</p>
+          <p className="text-center">
+            Designed and Developed by{' '}
+            <a
+              href="http://ayrondigitalsolutions.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold-soft transition-colors hover:underline"
+            >
+              Ayrondigitalsolutions
+            </a>
+          </p>
           <div className="flex items-center gap-4">
             <a
               href="#privacy"
