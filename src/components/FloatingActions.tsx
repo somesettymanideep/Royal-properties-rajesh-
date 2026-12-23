@@ -35,10 +35,10 @@ export function FloatingActions() {
 
       {/* WhatsApp */}
       <a
-        href="https://wa.me/919876543210"
+        href="https://wa.me/919387879999"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp (+91 98765 43210)"
+        aria-label="Chat on WhatsApp (+91 93878 79999)"
         title="Chat with us on WhatsApp"
         className="flex h-14 w-14 items-center justify-center rounded-full shadow-luxury transition-transform duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >

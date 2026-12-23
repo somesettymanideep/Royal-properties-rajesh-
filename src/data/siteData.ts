@@ -60,7 +60,7 @@ export interface TestimonialItem {
 export const BRAND = {
   name: 'Royal Properties',
   tagline: 'Building a better tomorrow with premium real estate solutions.',
-  phone: '+91 98765 43210',
+  phone: '+91 93878 79999',
   hours: 'Mon – Sat: 9 AM – 7 PM',
   email: 'info@realestate.com',
   emailNote: 'We reply within 24 hrs',
@@ -328,7 +328,7 @@ export const PROPERTY_LISTINGS: PropertyListing[] = [
     fullAddress: 'KLU Road, Tadepalli, Guntur – 522 501',
     corporateOffice:
       '6th Floor, Hotel Sree Fortune Grand, Prathuru Road, Tadepalli, Guntur – 522 501',
-    phones: ['+91 7407 07 7979', '+91 8096 71 8888'],
+    phones: ['+91 93878 79999'],
     consultant:
       'SRK Consultancy — Plot No. 56, KP Nagar, Benz Circle, Vijayawada (B. Raja Sekhar Reddy)',
     highlights: [
